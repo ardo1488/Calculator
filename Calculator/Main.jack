@@ -1,0 +1,9 @@
+class Main {
+    function void main() {
+        var Calculator calc;
+
+        let calc = Calculator.new();
+        do calc.run();
+        return;
+    }
+}

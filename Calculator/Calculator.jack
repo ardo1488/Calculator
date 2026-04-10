@@ -1,0 +1,84 @@
+class Calculator {
+    field int a, b, result;
+    field char op;
+
+    constructor Calculator new() {
+        return this;
+    }
+
+    method void run() {
+        var boolean running;
+        var String s;
+
+        let running = true;
+
+        while (running) {
+            do Output.printString("=== Calculator ===");
+            do Output.println();
+
+            let a = Keyboard.readInt("Enter first number: ");
+
+            let s = Keyboard.readLine("Enter operator (+, -, *, /): ");
+            if (s.length() = 0) {
+                let op = 0;
+            }
+            else {
+                let op = s.charAt(0);
+            }
+
+            let b = Keyboard.readInt("Enter second number: ");
+
+            if (op = 43) {
+                let result = a + b;
+            }
+            else {
+                if (op = 45) {
+                    let result = a - b;
+                }
+                else {
+                    if (op = 42) {
+                        let result = a * b;
+                    }
+                    else {
+                        if (op = 47) {
+                            if (b = 0) {
+                                do Output.printString("Error: division by zero");
+                                do Output.println();
+                                let result = 0;
+                            }
+                            else {
+                                let result = a / b;
+                            }
+                        }
+                        else {
+                            do Output.printString("Invalid operator");
+                            do Output.println();
+                            let result = 0;
+                        }
+                    }
+                }
+            }
+
+            do Output.printString("Result: ");
+            do Output.printInt(result);
+            do Output.println();
+            do Output.println();
+
+            let s = Keyboard.readLine("Press Q to quit, any other key to continue: ");
+            if (s.length() > 0) {
+                let op = s.charAt(0);
+            }
+            else {
+                let op = 0;
+            }
+
+            if (op = 81) {
+                let running = false;
+            }
+
+            do Output.println();
+        }
+
+        return;
+    }
+}
